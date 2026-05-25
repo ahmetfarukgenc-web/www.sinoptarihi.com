@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinop'un Tarihi: Bir Liman Kentinin Öyküsü & AI Deneyimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f0f4f8; scroll-behavior: smooth; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        .timeline-line { position: absolute; left: 50%; width: 2px; height: 100%; background: #2b6cb0; transform: translateX(-50%); }
+        .timeline-dot { position: absolute; left: 50%; width: 16px; height: 16px; background: #f6ad55; border: 4px solid #fff; border-radius: 50%; transform: translateX(-50%); z-index: 10; }
+        
+        /* Premium Glow and Glass Effects */
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.4); }
+        .glow-orange { box-shadow: 0 0 20px rgba(246, 173, 85, 0.35); }
+        .glow-blue { box-shadow: 0 0 20px rgba(43, 108, 176, 0.25); }
+        
+        /* Tab Transitions */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-800 bg-slate-50">
+
+    <!-- 
+    SEÇİLEN RENK PALETİ: "Vibrant Coastal Marine" (Canlı Kıyı Denizi + Akıllı Altın Dokunuşlar)
+    - Derin Deniz Laciverti: #1a365d
+    - Parlak Mavi: #2b6cb0
+    - Enerjik Turuncu / Güneş: #f6ad55
+    - Açık Akıllı Arka Plan: #f0f4f8
+    -->
+
+    <header class="relative bg-gradient-to-r from-[#1a365d] via-[#214375] to-[#2b6cb0] text-white py-16 px-6 text-center shadow-2xl overflow-hidden">
+        <!-- Dekoratif Arka Plan Çemberleri -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-[#f6ad55] rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse" style="animation-delay: 2s"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-md">Sinop Tarih Portalı</h1>
+            <p class="text-lg md:text-2xl text-blue-100 font-light max-w-2xl mx-auto">Tarihin Kuzey Yıldızını İnteraktif Grafiklerle Keşfedin ve Gelişmiş Yapay Zeka Özelliklerini Deneyimleyin</p>
+            
+            <div class="mt-8 flex justify-center flex-wrap gap-3">
+                <span class="bg-[#f6ad55] text-[#1a365d] px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider shadow-md">3000+ Yıllık Miras</span>
+                <span class="bg-blue-600 text-white px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider shadow-md">Gemini AI Destekli</span>
+                <span class="bg-teal-600 text-white px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider shadow-md">Dinamik İllüstrasyonlar</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 flex justify-center md:justify-start gap-1 md:gap-4 overflow-x-auto whitespace-nowrap py-3">
+            <button onclick="switchTab('infografik')" id="tabBtn-infografik" class="tab-btn px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 bg-[#2b6cb0] text-white shadow-md">
+                📊 İnteraktif İnfografik
+            </button>
+            <button onclick="switchTab('postkart')" id="tabBtn-postkart" class="tab-btn px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                🖼️ AI Postkart Jeneratörü (Zaman Kapsülü)
+            </button>
+            <button onclick="switchTab('quiz')" id="tabBtn-quiz" class="tab-btn px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                🧠 Diyojen'in Sınavı (AI Soru)
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- ================= TAB 1: INTERAKTIF INFOGRAFIK ================= -->
+        <section id="tab-infografik" class="tab-content active space-y-16">
+            
+            <!-- Giriş Bölümü -->
+            <div class="text-center max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-lg border border-slate-100 relative">
+                <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#f6ad55] text-[#1a365d] w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-lg">i</div>
+                <h2 class="text-2xl font-bold mb-4 mt-2 text-[#1a365d]">Karadeniz'in Stratejik Limanı</h2>
+                <p class="text-slate-600 leading-relaxed text-base md:text-lg">
+                    Türkiye'nin en kuzey ucu olan İnceburun'a ev sahipliği yapan Sinop, tarih boyu fırtınalı Karadeniz'de gemiciler için vazgeçilmez bir doğal sığınak olmuştur. Boztepe Yarımadası üzerine kurulu bu kadim kent, medeniyetlerin yükselişine tanıklık etmiştir.
+                </p>
+            </div>
+
+            <!-- KPI Kartları -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-[#f6ad55] text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-black text-[#2b6cb0] mb-2 drop-shadow-sm">42° K</div>
+                    <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">En Kuzey Coğrafi Nokta</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-teal-500 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-black text-teal-600 mb-2 drop-shadow-sm">1214</div>
+                    <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">Kesin Selçuklu Egemenliği</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-md border-b-4 border-purple-500 text-center hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl font-black text-purple-600 mb-2 drop-shadow-sm">3000+</div>
+                    <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">Yıllık Kesintisiz Yerleşim</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Yönetim Dönemleri Grafiği -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-[#1a365d] flex items-center gap-2">
+                            <span>⏳</span> Tarihsel Hakimiyet Süreleri
+                        </h3>
+                        <p class="text-slate-500 text-sm mb-6">Sinop üzerinde derin izler bırakan ana medeniyetlerin yaklaşık egemenlik süreleri.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="eraChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Felsefe ve Mitoloji Bölümü -->
+                <div class="bg-gradient-to-br from-[#1a365d] to-[#2b6cb0] p-8 rounded-3xl shadow-xl text-white flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <span>💡</span> Fikirlerin ve Efsanelerin Beşiği
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 p-4 bg-white/10 rounded-2xl">
+                                <div class="bg-[#f6ad55] text-[#1a365d] p-3 rounded-xl font-bold text-xl h-12 w-12 flex items-center justify-center shrink-0">D</div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-[#fbd38d]">Filozof Diyojen (MÖ 412)</h4>
+                                    <p class="text-blue-100 italic text-sm mt-1">"Gölge etme başka ihsan istemem."</p>
+                                    <p class="text-xs text-blue-200 mt-2">Sinop'ta doğan Kinik ekolünün öncüsü, medeniyetin yapay kurallarına meydan okuyan felsefesiyle dünya tarihini derinden etkiledi.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-white/10 rounded-2xl">
+                                <div class="bg-teal-500 text-white p-3 rounded-xl font-bold text-xl h-12 w-12 flex items-center justify-center shrink-0">S</div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-teal-300">Kraliçe Sinope Miti</h4>
+                                    <p class="text-xs text-blue-200 mt-2">Mitolojide nehir tanrısı Asopos'un güzeller güzeli kızı Sinope, kurnazlığıyla Zeus'u bile kandırarak bu yarımadayı bağımsız yurdu ilan etmiştir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zaman Çizelgesi -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <h3 class="text-2xl font-bold mb-12 text-center text-[#1a365d]">Zamanın Akışında Sinop</h3>
+                <div class="relative max-w-4xl mx-auto py-4">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="relative mb-12 flex flex-col md:flex-row items-center">
+                        <div class="timeline-dot"></div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                            <div class="text-[#f6ad55] font-black text-xl">MÖ 7. Yüzyıl</div>
+                            <h4 class="text-lg font-bold text-slate-800">Miletoslu Kolonistler</h4>
+                            <p class="text-sm text-slate-500">Miletos'tan göç eden denizciler tarafından zengin bir liman devleti olarak kuruldu.</p>
+                        </div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <div class="relative mb-12 flex flex-col md:flex-row items-center">
+                        <div class="timeline-dot"></div>
+                        <div class="md:w-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="text-[#f6ad55] font-black text-xl">MÖ 1. Yüzyıl</div>
+                            <h4 class="text-lg font-bold text-slate-800">Roma Kolonisi ve VI. Mithridates</h4>
+                            <p class="text-sm text-slate-500">Roma İmparatorluğu'nun "Colonia Julia Felix" adıyla en kritik askeri deniz üslerinden biri oldu.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-12 flex flex-col md:flex-row items-center">
+                        <div class="timeline-dot"></div>
+                        <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                            <div class="text-[#f6ad55] font-black text-xl">1214</div>
+                            <h4 class="text-lg font-bold text-slate-800">Selçuklu Fethi ve Büyük Tersane</h4>
+                            <p class="text-sm text-slate-500">Sultan I. İzzeddin Keykavus kenti alarak Selçukluların Karadeniz'deki donanma merkezini kurdu.</p>
+                        </div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <div class="relative mb-4 flex flex-col md:flex-row items-center">
+                        <div class="timeline-dot"></div>
+                        <div class="md:w-1/2"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="text-[#f6ad55] font-black text-xl">1853</div>
+                            <h4 class="text-lg font-bold text-slate-800">Trajik Sinop Baskını</h4>
+                            <p class="text-sm text-slate-500">Kırım Savaşı esnasında limandaki Osmanlı filosunun Rus donanması tarafından aniden yakılması.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cezaevi ve Kültürel Etki -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 text-[#1a365d] flex items-center gap-2">
+                            <span>🏰</span> Tarihi Sinop Cezaevi Dağılımı
+                        </h3>
+                        <p class="text-slate-500 text-sm mb-6">"Anadolu'nun Alkatraz'ı"nda kalmış önemli tarihi figürlerin profilleri.</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="prisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-6 flex flex-col justify-between">
+                    <div class="bg-amber-50 p-6 rounded-3xl shadow-sm border-l-8 border-[#f6ad55]">
+                        <h4 class="text-lg font-bold text-[#1a365d] mb-2">Kadim Tersanenin Gücü</h4>
+                        <p class="text-sm leading-relaxed text-slate-700">
+                            Osmanlı döneminde Karadeniz'in gür meşe ormanları sayesinde Sinop, kalyon ve kadırga inşasında imparatorluğun can damarı olmuştur. İnşa edilen dev gemiler denizlere hükmetmiştir.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6">
+                        <div class="h-14 w-14 bg-[#2b6cb0] rounded-2xl flex items-center justify-center text-white text-xl font-extrabold shrink-0 shadow-md">1461</div>
+                        <div>
+                            <h4 class="text-base font-bold text-slate-800">Osmanlı Sınırlarında</h4>
+                            <p class="text-xs text-slate-400">Fatih Sultan Mehmet'in barışçıl fethiyle imparatorluğa bağlandı.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-6">
+                        <div class="h-14 w-14 bg-red-500 rounded-2xl flex items-center justify-center text-white text-xl font-extrabold shrink-0 shadow-md">S.A</div>
+                        <div>
+                            <h4 class="text-base font-bold text-slate-800">Sabahattin Ali'nin İzinde</h4>
+                            <p class="text-xs text-slate-400">"Aldırma Gönül" şiiri cezaevinin nemli zindan duvarları arasında kaleme alınmıştır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 2: POSTCARD GENERATOR ================= -->
+        <section id="tab-postkart" class="tab-content space-y-8">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                <div class="max-w-3xl mx-auto text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-[#1a365d] mb-2">🕰️ Yapay Zeka Zaman Kapsülü</h2>
+                    <p class="text-slate-500">Dilediğiniz dönemi ve sanatsal tarzı seçerek Sinop'un o devirdeki canlı postkartını ve illüstrasyonunu Imagen 4.0 ile hayal edip canlandırın.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kontrol Formu -->
+                    <div class="lg:col-span-5 bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-6">
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 text-sm">🕰️ Tarihsel Dönem:</label>
+                            <select id="postcardEra" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2b6cb0]">
+                                <option value="antik">Antik Helenistik Dönem (MÖ 300 - Klasik Liman ve Tapınaklar)</option>
+                                <option value="selcuklu">Selçuklu Dönemi (1200'ler - Heybetli Kaleler, Kadırga Tersanesi)</option>
+                                <option value="osmanli">Osmanlı Dönemi (1700'ler - Denizciler, Ahşap Konaklar, Camiler)</option>
+                                <option value="cumhuriyet">Erken Cumhuriyet Dönemi (1930'lar - Retro Balıkçı Kasabası)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 text-sm">🎨 Sanat Tarzı:</label>
+                            <select id="postcardStyle" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#2b6cb0]">
+                                <option value="oilpainting">Klasik Yağlı Boya Tablo (Rich canvas textures)</option>
+                                <option value="pencilsketch">Detaylı Karakalem Eskiz Çizimi (Detailed graphite sketch)</option>
+                                <option value="watercolor">Yumuşak Sulu Boya (Aquarelle style)</option>
+                                <option value="vintagephoto">Eski Eskitilmiş Vintage Fotoğraf (Sepia autochrome photograph)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-700 font-bold mb-2 text-sm">✍️ Görsel Detay / Odak Noktası:</label>
+                            <textarea id="postcardDetail" placeholder="Örn: Limanda yelkenliler, fıçısı yanındaki Diyojen, Boztepe surları veya Karadeniz dalgaları..." class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm h-24 resize-none focus:outline-none focus:ring-2 focus:ring-[#2b6cb0]"></textarea>
+                        </div>
+
+                        <button onclick="generatePostcard()" id="generateBtn" class="w-full bg-gradient-to-r from-[#f6ad55] to-[#f49b30] hover:from-[#f49b30] hover:to-[#e28a1f] text-white py-4 rounded-xl font-bold shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2">
+                            <span>✨</span> Postkartımı Hayal Et (AI)
+                        </button>
+                    </div>
+
+                    <!-- Görsel Ekranı -->
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                        <div id="postcardWrapper" class="relative w-full max-w-lg aspect-[4/3] bg-slate-100 rounded-3xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center overflow-hidden shadow-inner p-4">
+                            <!-- Placeholder Durumu -->
+                            <div id="postcardPlaceholder" class="text-center p-8">
+                                <span class="text-6xl mb-4 block">🏝️</span>
+                                <h4 class="font-bold text-slate-600 mb-1">Henüz Postkart Üretilmedi</h4>
+                                <p class="text-xs text-slate-400 max-w-xs">Soldan dönemi ve tarzı belirledikten sonra butonla yapay zeka illüstrasyonunu başlatın.</p>
+                            </div>
+
+                            <!-- Yükleniyor Durumu -->
+                            <div id="postcardLoading" class="hidden flex-col items-center text-center">
+                                <div class="w-16 h-16 border-4 border-t-[#2b6cb0] border-slate-200 rounded-full animate-spin mb-4"></div>
+                                <h4 class="font-bold text-slate-700 animate-pulse">Diyojen Fenerini Yakıyor...</h4>
+                                <p class="text-xs text-slate-400 mt-1">İmparatorluk arşivlerinden görsel canlandırılıyor, lütfen bekleyin.</p>
+                            </div>
+
+                            <!-- Sonuç Görseli -->
+                            <img id="postcardImage" class="hidden w-full h-full object-cover rounded-2xl shadow-md border-4 border-white" alt="Yapay zeka Sinop postkartı">
+                        </div>
+
+                        <!-- Paylaş/İndir Butonları -->
+                        <div id="postcardActions" class="hidden mt-4 flex gap-4 w-full max-w-lg justify-center">
+                            <button onclick="copyImagePlaceholder()" class="bg-white border border-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-xl text-xs hover:bg-slate-50 transition-colors shadow-sm flex items-center gap-2">
+                                🔗 Bağlantıyı Kopyala
+                            </button>
+                            <span class="text-slate-400 text-xs self-center">Görsele sağ tıklayıp kaydedebilirsiniz.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 3: AI QUIZ ================= -->
+        <section id="tab-quiz" class="tab-content space-y-8">
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-[#1a365d] mb-2">🧠 Diyojen'in Akıl Oyunları</h2>
+                    <p class="text-slate-500">Bilge Diyojen sizi sınıyor! Her seferinde yapay zeka tarafından özgün olarak üretilen dinamik tarih sorularına doğru yanıt verip kendinizi kanıtlayın.</p>
+                </div>
+
+                <!-- Kurulum Ekranı -->
+                <div id="quizSetup" class="p-8 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-6">
+                    <h3 class="text-lg font-bold text-slate-700">Bir Zorluk Derecesi Seçin:</h3>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="selectDifficulty('Kolay')" class="difficulty-btn px-6 py-3 rounded-2xl font-bold text-sm border-2 border-[#2b6cb0] text-[#2b6cb0] hover:bg-blue-50 transition-colors">
+                            🟢 Kolay
+                        </button>
+                        <button onclick="selectDifficulty('Orta')" class="difficulty-btn px-6 py-3 rounded-2xl font-bold text-sm border-2 border-[#2b6cb0] text-[#2b6cb0] hover:bg-blue-50 transition-colors">
+                            🟡 Orta
+                        </button>
+                        <button onclick="selectDifficulty('Zor')" class="difficulty-btn px-6 py-3 rounded-2xl font-bold text-sm border-2 border-[#2b6cb0] text-[#2b6cb0] hover:bg-blue-50 transition-colors">
+                            🔴 Zor
+                        </button>
+                    </div>
+                    <button id="startQuizBtn" class="bg-[#2b6cb0] text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-[#1a365d] transition-all hidden mx-auto">
+                        Sınavı Başlat ⚡
+                    </button>
+                </div>
+
+                <!-- Soru Yükleniyor -->
+                <div id="quizLoading" class="hidden p-12 text-center space-y-4">
+                    <div class="w-12 h-12 border-4 border-t-[#f6ad55] border-slate-200 rounded-full animate-spin mx-auto"></div>
+                    <p class="text-slate-600 font-semibold animate-pulse">Diyojen parşömen kağıtlarını karıştırıyor, akıllıca bir soru hazırlıyor...</p>
+                </div>
+
+                <!-- Aktif Soru Ekranı -->
+                <div id="quizActive" class="hidden space-y-6">
+                    <!-- Soru Kartı -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-2xl border border-blue-100">
+                        <span id="quizDifficultyBadge" class="bg-blue-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block">ORTA ZORLUK</span>
+                        <h3 id="quizQuestionText" class="text-lg md:text-xl font-bold text-[#1a365d] mt-2">Yükleniyor...</h3>
+                    </div>
+
+                    <!-- Seçenekler Listesi -->
+                    <div id="quizOptionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dinamik seçenek butonları gelecek -->
+                    </div>
+
+                    <!-- Açıklama Alanı (Yanıt sonrası açılır) -->
+                    <div id="quizExplanationCard" class="hidden bg-emerald-50 border border-emerald-200 p-6 rounded-2xl">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-500 text-white h-10 w-10 rounded-full flex items-center justify-center font-extrabold text-lg shrink-0">✓</div>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-800 text-base mb-1">Diyojen'in Cevabı ve Yorumu:</h4>
+                                <p id="quizExplanationText" class="text-sm text-emerald-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontroller -->
+                    <div class="flex justify-between items-center pt-4">
+                        <button onclick="resetQuiz()" class="text-slate-500 font-semibold hover:text-slate-800 transition-colors text-sm">
+                            ← Zorluk Değiştir
+                        </button>
+                        <button onclick="fetchNewQuestion()" class="bg-[#2b6cb0] hover:bg-[#1a365d] text-white font-bold py-3 px-6 rounded-xl shadow-md transition-colors text-sm">
+                            Sıradaki Soru →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Chat Button -->
+    <button id="chatToggleBtn" class="fixed bottom-6 right-6 bg-[#f6ad55] text-[#1a365d] px-6 py-3 rounded-full shadow-2xl hover:bg-[#fbd38d] hover:-translate-y-1 transition-all duration-300 z-50 flex items-center gap-2 font-extrabold text-sm uppercase tracking-wider">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        Rehber Diyojen'e Sor
+    </button>
+
+    <!-- Chat Window -->
+    <div id="chatWindow" class="fixed bottom-24 right-6 w-[400px] max-w-[90vw] h-[520px] bg-white rounded-3xl shadow-2xl border border-slate-200 z-50 hidden flex-col overflow-hidden transition-all duration-300 opacity-0 translate-y-4">
+        <!-- Chat Header -->
+        <div class="bg-gradient-to-r from-[#1a365d] to-[#2b6cb0] p-4 text-white flex justify-between items-center shadow-md">
+            <div class="flex items-center gap-3">
+                <div class="bg-[#f6ad55] w-10 h-10 rounded-full flex items-center justify-center font-black text-[#1a365d] text-lg shadow-inner">D</div>
+                <div>
+                    <h3 class="font-bold text-sm leading-tight">YZ Rehber Diyojen</h3>
+                    <p class="text-[10px] text-blue-200">Gemini 3 Flash tarafından canlandırılmıştır</p>
+                </div>
+            </div>
+            <button id="closeChatBtn" class="text-white hover:text-[#fbd38d] transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chatMessages" class="p-4 flex-1 overflow-y-auto flex flex-col gap-3 bg-slate-50 text-sm">
+            <!-- Karşılama Mesajı -->
+            <div class="bg-white border border-blue-100 text-slate-700 p-3 rounded-2xl rounded-tl-sm self-start max-w-[85%] shadow-sm">
+                Selam fani dostum! Ben Sinop'un yapay zeka rehberi bilge Diyojen. Gölge etme ama Sinop tarihi, meşhur cezaevi veya mitolojik öykülerimiz hakkında her soruyu fenerimle aydınlatayım!
+            </div>
+        </div>
+
+        <!-- Hızlı Öneri Chip'leri -->
+        <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-none text-xs">
+            <button onclick="askQuickQuestion('Diyojen kimdir?')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium px-3 py-1.5 rounded-full shrink-0 border border-blue-100">
+                👤 Diyojen Kimdir?
+            </button>
+            <button onclick="askQuickQuestion('Sinop Cezaevi hikayesi ne?')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium px-3 py-1.5 rounded-full shrink-0 border border-blue-100">
+                🏰 Cezaevi Tarihi
+            </button>
+            <button onclick="askQuickQuestion('Sinop Baskını neden oldu?')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-medium px-3 py-1.5 rounded-full shrink-0 border border-blue-100">
+                ⛵ Sinop Baskını
+            </button>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-3 bg-white border-t border-slate-100 flex gap-2">
+            <input type="text" id="chatInput" placeholder="Soru sorun (Örn: Amazon Sinope efsanesi nedir?)" class="flex-1 bg-slate-100 border-transparent focus:bg-white border focus:border-[#2b6cb0] rounded-xl px-4 py-2 text-sm focus:outline-none transition-all placeholder-slate-400 text-slate-700">
+            <button id="sendChatBtn" class="bg-[#2b6cb0] text-white p-2 w-10 h-10 rounded-xl hover:bg-[#1a365d] hover:shadow-md transition-all flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+                <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a365d] text-white py-12 px-6 mt-20 text-center border-t border-slate-700">
+        <p class="text-blue-200 text-sm">© 2026 Sinop Tarihi İnteraktif İnfografik & AI Laboratuvarı</p>
+        <p class="mt-2 font-light text-xs text-slate-400">"Karadeniz'in bükülmeyen kalesi, felsefenin ve özgürlüğün ebedi rüzgarı."</p>
+    </footer>
+
+
+    <script>
+        // --- CHAT & TAB NAVIGATION LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 text-slate-600 hover:bg-slate-100';
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.getElementById(`tabBtn-${tabId}`).className = 'tab-btn px-4 py-2 rounded-xl font-bold text-sm transition-all duration-300 bg-[#2b6cb0] text-white shadow-md';
+        }
+
+        // Label Wrapping Logic (16 chars limit)
+        function wrapLabels(labels) {
+            return labels.map(label => {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            });
+        }
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        window.onload = function() {
+            // 1. Era Durations Chart
+            const eraCtx = document.getElementById('eraChart').getContext('2d');
+            new Chart(eraCtx, {
+                type: 'bar',
+                data: {
+                    labels: wrapLabels(['Antik Helenistik Dönem', 'Roma İmparatorluğu', 'Bizans İmparatorluğu', 'Anadolu Selçuklu', 'Osmanlı İmparatorluğu']),
+                    datasets: [{
+                        label: 'Tahmini Hakimiyet (Yıl)',
+                        data: [600, 400, 700, 200, 460],
+                        backgroundColor: ['#1a365d', '#2b6cb0', '#4299e1', '#f6ad55', '#fbd38d'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: tooltipConfig
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Prison Impact Chart
+            const prisonCtx = document.getElementById('prisonChart').getContext('2d');
+            new Chart(prisonCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: wrapLabels(['Siyasi Düşünürler', 'Şairler ve Yazarlar', 'Müzisyen / Sanatçı', 'Diğer Mahkumlar']),
+                    datasets: [{
+                        data: [35, 25, 15, 25],
+                        backgroundColor: ['#1a365d', '#2b6cb0', '#f6ad55', '#cbd5e0'],
+                        borderWidth: 0,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 20 } },
+                        tooltip: tooltipConfig
+                    }
+                }
+            });
+        }
+
+        // --- GLOBAL API SETTINGS ---
+        const geminiApiKey = ""; // Canvas runtime automatically injects correct key
+        
+        // Exponential Backoff Fetcher
+        async function fetchWithBackoff(url, options, maxRetries = 3) {
+            let retries = 0;
+            let delay = 1000;
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429) {
+                            throw new Error("Rate limit exceeded");
+                        }
+                        const errText = await response.text();
+                        throw new Error(`HTTP error ${response.status}: ${errText}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    retries++;
+                    if (retries >= maxRetries) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // --- CHATBOT DIALOGUE SYSTEM ---
+        const chatToggleBtn = document.getElementById('chatToggleBtn');
+        const chatWindow = document.getElementById('chatWindow');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+        const chatInput = document.getElementById('chatInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+        const chatMessages = document.getElementById('chatMessages');
+
+        const systemInstruction = `Sen Sinop tarihi, coğrafyası ve kültürü hakkında uzmanlaşmış, 'Diyojen' adında dost canlısı, bilge bir yapay zeka rehbersin.
+        Kurallar:
+        1. SADECE Sinop veya Diyojen felsefesiyle ilgili sorulara cevap ver. Başka konular sorulursa kibarca konuyu tekrar Sinop'a getir.
+        2. Yanıtların 1-2 paragrafı geçmesin. Kısa, samimi, merak uyandırıcı ol.
+        3. Diyojen üslubunu yansıt: Hafif kinik, felsefi, bilgece ve esprili. Bazen fenerimle dürüst insan arıyorum de, bazen fıçı yaşamından bahset.
+        4. Markdown işaretlemeleri kullanmadan düzgün, akıcı Türkçe metin üret.`;
+
+        let chatHistory = [];
+
+        function toggleChat() {
+            if (chatWindow.classList.contains('hidden')) {
+                chatWindow.classList.remove('hidden');
+                setTimeout(() => {
+                    chatWindow.classList.remove('opacity-0', 'translate-y-4');
+                    chatInput.focus();
+                }, 10);
+            } else {
+                chatWindow.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    chatWindow.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        chatToggleBtn.addEventListener('click', toggleChat);
+        closeChatBtn.addEventListener('click', toggleChat);
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            if (sender === 'user') {
+                msgDiv.className = 'bg-[#2b6cb0] text-white p-3 rounded-2xl rounded-tr-sm self-end max-w-[85%] shadow-sm';
+            } else {
+                msgDiv.className = 'bg-white border border-blue-100 text-slate-700 p-3 rounded-2xl rounded-tl-sm self-start max-w-[85%] shadow-sm';
+            }
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showLoadingIndicator() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'chatLoading';
+            loadingDiv.className = 'bg-white border border-blue-100 text-slate-500 p-3 rounded-2xl rounded-tl-sm self-start max-w-[85%] shadow-sm flex items-center gap-2';
+            loadingDiv.innerHTML = `
+                <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
+                <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+            `;
+            chatMessages.appendChild(loadingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeLoadingIndicator() {
+            const loadingDiv = document.getElementById('chatLoading');
+            if (loadingDiv) loadingDiv.remove();
+        }
+
+        async function handleSendMessage() {
+            const userText = chatInput.value.trim();
+            if (!userText) return;
+
+            chatInput.value = '';
+            chatInput.disabled = true;
+            sendChatBtn.disabled = true;
+            appendMessage(userText, 'user');
+            showLoadingIndicator();
+
+            chatHistory.push({ role: "user", parts: [{ text: userText }] });
+
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${geminiApiKey}`;
+
+            try {
+                const data = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                removeLoadingIndicator();
+
+                if (data.candidates && data.candidates[0]?.content) {
+                    const aiResponse = data.candidates[0].content.parts[0].text;
+                    appendMessage(aiResponse, 'model');
+                    chatHistory.push({ role: "model", parts: [{ text: aiResponse }] });
+                } else {
+                    appendMessage("Biraz kafam karıştı. Fıçıma çekilip dinlenmem gerek sanırım, tekrar sorar mısın?", 'model');
+                }
+            } catch (err) {
+                removeLoadingIndicator();
+                console.error(err);
+                appendMessage("Dalgalı Karadeniz suları bağlantımızı kopardı. Biraz sonra tekrar deneyelim.", 'model');
+            } finally {
+                chatInput.disabled = false;
+                sendChatBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        function askQuickQuestion(question) {
+            chatInput.value = question;
+            handleSendMessage();
+        }
+
+        sendChatBtn.addEventListener('click', handleSendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+
+
+        // --- FEATURE 1: AI TIME CAPSULE (POSTCARD GENERATOR) ---
+        async function generatePostcard() {
+            const era = document.getElementById('postcardEra').value;
+            const style = document.getElementById('postcardStyle').value;
+            const extraDetail = document.getElementById('postcardDetail').value.trim();
+
+            const generateBtn = document.getElementById('generateBtn');
+            const placeholder = document.getElementById('postcardPlaceholder');
+            const loading = document.getElementById('postcardLoading');
+            const image = document.getElementById('postcardImage');
+            const actions = document.getElementById('postcardActions');
+
+            // Form kilitleme
+            generateBtn.disabled = true;
+            placeholder.classList.add('hidden');
+            image.classList.add('hidden');
+            actions.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // Detaylı Prompt Tasarımı (Türkçe girdileri profesyonel İngilizce prompt yapısına çevirip ekleme)
+            let basePrompt = "";
+            if (era === "antik") {
+                basePrompt = "A highly detailed historical concept art of ancient Sinope (Sinop) during the Hellenistic Greece era, around 300 BC. Showing magnificent white stone temples on coastal cliffs, a bustling ancient protected harbor filled with classical merchant ships and triremes with large square sails, ancient Greek people in tunics walking near stone columns, golden Hour lighting, panoramic view.";
+            } else if (era === "selcuklu") {
+                basePrompt = "An atmospheric historical depiction of medieval Sinop during the Seljuk Empire era in the 13th century. Show majestic stone castles and massive fortified fortress walls on the Boztepe peninsula, the historical royal shipyard with Seljuk flags, wooden war galleys under construction, Seljuk soldiers and shipbuilders in historical garments.";
+            } else if (era === "osmanli") {
+                basePrompt = "A picturesque scenery of Sinop during the Ottoman Empire in the 18th century. Show historic traditional wooden Ottoman bay-window houses (Cumbalı evler) lining the coast, stone mosques with minarets, classical wooden sailboats and historical Ottoman galleons in the natural harbor, majestic mountains in the background, warm light.";
+            } else {
+                basePrompt = "A nostalgic early Republican era scene of Sinop in the 1930s. A quiet, quaint Turkish coastal fishing town, old wooden fishing boats, traditional stone architecture, misty Karadeniz morning air, local fishermen in simple historical clothing preparing nets, authentic documentary style.";
+            }
+
+            // Sanatsal Stil Ekleme
+            let stylePrompt = "";
+            if (style === "oilpainting") {
+                stylePrompt = " Beautiful textured oil painting on classic canvas, rich impasto brush strokes, dramatic chiaroscuro lighting, masterpiece fine art quality.";
+            } else if (style === "pencilsketch") {
+                stylePrompt = " Super detailed realistic graphite pencil sketch, fine hand-drawn cross-hatching textures, highly atmospheric architectural sketch art on aged paper.";
+            } else if (style === "watercolor") {
+                stylePrompt = " Ethereal soft watercolor and ink wash, delicate wet-on-wet watercolor painting, artistic splatters, elegant maritime watercolor sketch.";
+            } else {
+                stylePrompt = " Aged, vintage autochrome photograph from early 1900s, slightly faded warm sepia tones, light film grain, nostalgic analogue photography.";
+            }
+
+            // Ekstra Kullanıcı Ayrıntısı
+            let finalPrompt = basePrompt + stylePrompt;
+            if (extraDetail) {
+                finalPrompt += ` Special detail to focus on: ${extraDetail}. Ensure historical alignment.`;
+            }
+
+            const payload = {
+                instances: { prompt: finalPrompt },
+                parameters: { sampleCount: 1 }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${geminiApiKey}`;
+
+            try {
+                const data = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                loading.classList.add('hidden');
+
+                if (data.predictions && data.predictions[0]?.bytesBase64Encoded) {
+                    const base64Data = data.predictions[0].bytesBase64Encoded;
+                    image.src = `data:image/png;base64,${base64Data}`;
+                    image.classList.remove('hidden');
+                    actions.classList.remove('hidden');
+                } else {
+                    placeholder.classList.remove('hidden');
+                    alert("Görsel üretilirken sunucu bir hata verdi. Lütfen tekrar deneyin.");
+                }
+            } catch (err) {
+                loading.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                console.error(err);
+                alert("Üretim işlemi tamamlanamadı. Ağ veya kota sınırını kontrol edin.");
+            } finally {
+                generateBtn.disabled = false;
+            }
+        }
+
+        function copyImagePlaceholder() {
+            // Güvenli kopyalama fallback'i
+            const textToCopy = window.location.href;
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            alert("Uygulama bağlantısı panoya kopyalandı! Bu eşsiz portalı arkadaşlarınızla paylaşabilirsiniz.");
+        }
+
+
+        // --- FEATURE 2: DIOGENES' INTELLECTUAL QUIZ (STRUCTURED JSON) ---
+        let currentQuizData = null;
+        let selectedDifficultyLevel = 'Orta';
+
+        function selectDifficulty(diff) {
+            selectedDifficultyLevel = diff;
+            // Aktif buton rengi
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.className = 'difficulty-btn px-6 py-3 rounded-2xl font-bold text-sm border-2 border-[#2b6cb0] text-[#2b6cb0] hover:bg-blue-50 transition-colors';
+            });
+            event.target.className = 'difficulty-btn px-6 py-3 rounded-2xl font-bold text-sm bg-[#2b6cb0] text-white shadow-md border-2 border-[#2b6cb0]';
+            document.getElementById('startQuizBtn').classList.remove('hidden');
+        }
+
+        document.getElementById('startQuizBtn').addEventListener('click', () => {
+            document.getElementById('quizSetup').classList.add('hidden');
+            fetchNewQuestion();
+        });
+
+        function resetQuiz() {
+            document.getElementById('quizActive').classList.add('hidden');
+            document.getElementById('quizSetup').classList.remove('hidden');
+        }
+
+        // Structure JSON format prompt with precise rules
+        async function fetchNewQuestion() {
+            document.getElementById('quizActive').classList.add('hidden');
+            document.getElementById('quizExplanationCard').classList.add('hidden');
+            document.getElementById('quizLoading').classList.remove('hidden');
+
+            const systemQuizInstruction = "Sen bilge Diyojen'sin. Sinop'un antik efsaneleri, krallıkları, felsefesi, tersaneleri, baskını, coğrafyası veya ünlü tarihi cezaevi hakkında özgün ve merak uyandırıcı çoktan seçmeli bir soru hazırla. Yanıtın mutlaka belirtilen JSON formatında olmalıdır. JSON yapısı haricinde hiçbir ek metin yazma.";
+            
+            const userPrompt = `Lütfen zorluk derecesi '${selectedDifficultyLevel}' olan, Sinop tarihi ile ilgili 1 adet çoktan seçmeli soru oluştur. Türkçe dilinde yanıtla.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemQuizInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            question: { type: "STRING", description: "Soru metni." },
+                            options: { 
+                                type: "ARRAY", 
+                                items: { type: "STRING" }, 
+                                description: "Tam olarak 4 tane çoktan seçmeli şık barındırmalıdır." 
+                            },
+                            correctAnswerIndex: { type: "INTEGER", description: "Doğru seçeneğin dizin numarası (0 ile 3 arasında)." },
+                            explanation: { type: "STRING", description: "Diyojen üslubuyla (bilge ve felsefi) yazılmış, cevabın neden doğru olduğunu açıklayan 2-3 cümlelik bilgilendirici paragraf." }
+                        },
+                        required: ["question", "options", "correctAnswerIndex", "explanation"]
+                    }
+                }
+            };
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${geminiApiKey}`;
+
+            try {
+                const data = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById('quizLoading').classList.add('hidden');
+
+                if (data.candidates && data.candidates[0]?.content?.parts[0]?.text) {
+                    const jsonString = data.candidates[0].content.parts[0].text;
+                    currentQuizData = JSON.parse(jsonString);
+                    renderQuestion();
+                } else {
+                    alert("Sorular hazırlanırken bir tıkanıklık oldu. Tekrar deneyin.");
+                    resetQuiz();
+                }
+            } catch (err) {
+                document.getElementById('quizLoading').classList.add('hidden');
+                console.error(err);
+                alert("Hafıza kütüphanesine bağlanılamadı. Lütfen ağınızı kontrol edin.");
+                resetQuiz();
+            }
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = '';
+
+            // Rozet ayarı
+            const badge = document.getElementById('quizDifficultyBadge');
+            badge.textContent = `${selectedDifficultyLevel} Seviye`;
+            if (selectedDifficultyLevel === 'Kolay') badge.className = 'bg-emerald-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block';
+            else if (selectedDifficultyLevel === 'Orta') badge.className = 'bg-amber-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block';
+            else badge.className = 'bg-red-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block';
+
+            document.getElementById('quizQuestionText').textContent = currentQuizData.question;
+
+            // Şıklar
+            currentQuizData.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-opt-btn bg-white border-2 border-slate-200 text-slate-700 font-semibold p-4 rounded-2xl hover:bg-slate-50 transition-all text-left text-sm flex items-center justify-between shadow-sm';
+                button.innerHTML = `<span>${opt}</span><span class="indicator text-lg"></span>`;
+                button.onclick = () => handleAnswerSelect(idx, button);
+                container.appendChild(button);
+            });
+
+            document.getElementById('quizActive').classList.remove('hidden');
+        }
+
+        function handleAnswerSelect(index, selectedButton) {
+            const correctIndex = currentQuizData.correctAnswerIndex;
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+            // Tüm butonları devre dışı bırak ve renkleri belirle
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const indicator = btn.querySelector('.indicator');
+
+                if (idx === correctIndex) {
+                    btn.className = 'quiz-opt-btn bg-emerald-50 border-2 border-emerald-500 text-emerald-800 font-bold p-4 rounded-2xl text-left text-sm flex items-center justify-between shadow-sm';
+                    indicator.textContent = '🟢';
+                } else if (idx === index) {
+                    btn.className = 'quiz-opt-btn bg-red-50 border-2 border-red-500 text-red-800 font-bold p-4 rounded-2xl text-left text-sm flex items-center justify-between shadow-sm';
+                    indicator.textContent = '🔴';
+                } else {
+                    btn.className = 'quiz-opt-btn bg-slate-50 border-2 border-slate-200 text-slate-400 p-4 rounded-2xl text-left text-sm flex items-center justify-between opacity-60';
+                }
+            });
+
+            // Açıklamayı göster
+            const explanationCard = document.getElementById('quizExplanationCard');
+            const explanationText = document.getElementById('quizExplanationText');
+
+            if (index === correctIndex) {
+                explanationCard.className = 'bg-emerald-50 border border-emerald-200 p-6 rounded-2xl';
+                explanationCard.querySelector('.bg-emerald-500').className = 'bg-emerald-500 text-white h-10 w-10 rounded-full flex items-center justify-center font-extrabold text-lg shrink-0';
+                explanationCard.querySelector('.bg-emerald-500').textContent = '✓';
+                explanationCard.querySelector('.font-extrabold').className = 'font-extrabold text-emerald-800 text-base mb-1';
+                explanationCard.querySelector('.font-extrabold').textContent = 'Doğru! Diyojen Seni Tebrik Eder:';
+            } else {
+                explanationCard.className = 'bg-amber-50 border border-amber-200 p-6 rounded-2xl';
+                explanationCard.querySelector('.bg-emerald-500').className = 'bg-amber-500 text-white h-10 w-10 rounded-full flex items-center justify-center font-extrabold text-lg shrink-0';
+                explanationCard.querySelector('.bg-emerald-500').textContent = 'ℹ';
+                explanationCard.querySelector('.font-extrabold').className = 'font-extrabold text-amber-800 text-base mb-1';
+                explanationCard.querySelector('.font-extrabold').textContent = 'Yanlış Seçenek! Diyojen der ki:';
+            }
+
+            explanationText.textContent = currentQuizData.explanation;
+            explanationCard.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
